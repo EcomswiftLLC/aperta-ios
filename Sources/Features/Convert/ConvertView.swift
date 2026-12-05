@@ -388,7 +388,7 @@ struct ConvertView: View {
         #if DEBUG
         .task { if DebugSamples.enabled && selection.photos.isEmpty { selection.photos = DebugSamples.photos(3) } }
         #endif
-        .onChange(of: pickerItems) { _, newItems in
+        .onChangeCompat(of: pickerItems) { _, newItems in
             Task { await selection.load(newItems, maxPixel: PhotoLoader.batchMaxPixel) }
         }
         .task(id: photoIDs) {

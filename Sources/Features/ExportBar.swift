@@ -52,7 +52,7 @@ struct ExportBar: View {
                 .ignoresSafeArea()
         }
         // A new result replaces the old one, so an earlier "Saved" line must not stay on screen.
-        .onChange(of: items.map { $0.id }) { _, _ in
+        .onChangeCompat(of: items.map { $0.id }) { _, _ in
             if status != .saving { status = .idle }
             showSettingsButton = false
         }

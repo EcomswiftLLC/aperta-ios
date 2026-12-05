@@ -83,7 +83,7 @@ struct HomeView: View {
             .toolbar(.hidden, for: .navigationBar)
         }
         .photosPicker(isPresented: $pickerShown, selection: $pickedItem, matching: .images)
-        .onChange(of: pickedItem) { _, item in
+        .onChangeCompat(of: pickedItem) { _, item in
             guard let item else { return }
             Task { await open(item) }
         }

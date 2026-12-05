@@ -342,13 +342,13 @@ struct PassportView: View {
             }
         }
         #endif
-        .onChange(of: pickerItem) {
+        .onChangeCompat(of: pickerItem) {
             Task { await loadAndCut() }
         }
-        .onChange(of: photoPixelSize) {
+        .onChangeCompat(of: photoPixelSize) {
             framing = automaticFraming
         }
-        .onChange(of: exportKey) {
+        .onChangeCompat(of: exportKey) {
             result = nil
             prepareFailed = false
         }
@@ -644,7 +644,7 @@ struct PassportView: View {
                 customColorChip
             }
             .padding(.horizontal, -AP.Space.m)
-            .onChange(of: customColor) {
+            .onChangeCompat(of: customColor) {
                 background = .custom
             }
         }

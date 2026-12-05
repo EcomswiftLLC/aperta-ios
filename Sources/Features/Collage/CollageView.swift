@@ -30,14 +30,14 @@ struct CollageView: View {
             }
         }
         #endif
-        .onChange(of: pickerItems) { _, items in
+        .onChangeCompat(of: pickerItems) { _, items in
             Task { await loadPicked(items) }
         }
-        .onChange(of: replaceItem) { _, item in
+        .onChangeCompat(of: replaceItem) { _, item in
             guard let item, let index = model.selectedCell else { return }
             Task { await replace(index: index, with: item) }
         }
-        .onChange(of: model.customColor) { _, _ in
+        .onChangeCompat(of: model.customColor) { _, _ in
             model.backdrop = .custom
         }
     }

@@ -312,19 +312,19 @@ struct ResizeView: View {
         #if DEBUG
         .task { if DebugSamples.enabled && selection.photos.isEmpty { selection.photos = DebugSamples.photos(3) } }
         #endif
-        .onChange(of: pickerItems) { _, newItems in
+        .onChangeCompat(of: pickerItems) { _, newItems in
             Task { await selection.load(newItems, maxPixel: PhotoLoader.batchMaxPixel) }
         }
-        .onChange(of: firstPhoto?.id) { _, _ in
+        .onChangeCompat(of: firstPhoto?.id) { _, _ in
             fillFieldsFromFirstPhoto()
         }
-        .onChange(of: widthText) { _, newValue in
+        .onChangeCompat(of: widthText) { _, newValue in
             widthChanged(newValue)
         }
-        .onChange(of: heightText) { _, newValue in
+        .onChangeCompat(of: heightText) { _, newValue in
             heightChanged(newValue)
         }
-        .onChange(of: keepProportions) { _, isOn in
+        .onChangeCompat(of: keepProportions) { _, isOn in
             if isOn { syncHeightToWidth() }
         }
         .task(id: photoIDs) {

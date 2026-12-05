@@ -340,10 +340,10 @@ struct MetadataView: View {
             }
         }
         #endif
-        .onChange(of: pickerItem) {
+        .onChangeCompat(of: pickerItem) {
             Task { await loadPhoto() }
         }
-        .onChange(of: cleanKey) {
+        .onChangeCompat(of: cleanKey) {
             result = nil
             failed = false
         }
