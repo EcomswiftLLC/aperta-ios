@@ -403,7 +403,7 @@ enum EditorTool: String, CaseIterable, Identifiable {
         case .text: return "textformat"
         case .stickers: return "face.smiling"
         case .draw: return "pencil.tip"
-        case .blur: return "circle.dotted.and.circle"
+        case .blur: return symbolCompat("circle.dotted.and.circle", else: "circle.dotted")
         case .cutout: return "person.crop.circle.dashed"
         case .frame: return "square.dashed"
         }

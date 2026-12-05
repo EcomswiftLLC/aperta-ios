@@ -175,7 +175,7 @@ struct CollageView: View {
             .accessibilityLabel(Text("Swap with another photo"))
 
             PhotosPicker(selection: $replaceItem, matching: .images) {
-                ClgActionLabel(title: "Replace", systemImage: "photo.badge.plus")
+                ClgActionLabel(title: "Replace", systemImage: symbolCompat("photo.badge.plus", else: "photo.on.rectangle.angled"))
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Text("Replace this photo"))

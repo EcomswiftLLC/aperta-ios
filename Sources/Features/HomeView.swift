@@ -155,7 +155,7 @@ struct HomeView: View {
             } label: {
                 HStack(spacing: 10) {
                     if loading { ProgressView().tint(AP.Palette.onBrass) }
-                    Image(systemName: "photo.badge.plus")
+                    Image(systemName: symbolCompat("photo.badge.plus", else: "photo.on.rectangle.angled"))
                     Text(loading ? "Opening photo" : "Choose a photo")
                 }
             }
