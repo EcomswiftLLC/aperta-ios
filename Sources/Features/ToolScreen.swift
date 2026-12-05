@@ -28,7 +28,19 @@ struct ToolScreen<Content: View>: View {
         .scrollIndicators(.hidden)
         .apScreen()
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.hidden, for: .navigationBar)
+        .clearNavigationBarIfSystemFades()
+    }
+}
+
+private extension View {
+    /// Only iOS 26 and later soften what scrolls under a clear bar. Earlier systems keep the bar's own backgrounds,
+    /// which are clear at the top and opaque once content moves under it.
+    @ViewBuilder func clearNavigationBarIfSystemFades() -> some View {
+        if #available(iOS 26.0, *) {
+            toolbarBackground(.hidden, for: .navigationBar)
+        } else {
+            self
+        }
     }
 }
 
