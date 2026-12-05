@@ -210,6 +210,7 @@ final class EditorModel: ObservableObject {
             APHaptics.success()
         } else {
             notice = "We could not find a clear subject in this photo. Try a photo with a person or object in front."
+                + CutoutService.olderSystemNote
             APHaptics.warning()
         }
     }

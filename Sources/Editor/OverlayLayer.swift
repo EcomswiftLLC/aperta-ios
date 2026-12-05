@@ -151,7 +151,7 @@ struct OverlayItemView: View {
     }
 
     private func magnifyGesture(_ model: EditorModel) -> some Gesture {
-        MagnifyGesture()
+        MagnificationGesture()
             .onChanged { value in
                 if scaleOrigin == nil {
                     model.checkpoint()
@@ -159,14 +159,14 @@ struct OverlayItemView: View {
                     scaleOrigin = overlay.scale
                 }
                 guard let origin = scaleOrigin else { return }
-                let next = min(8, max(0.15, origin * value.magnification))
+                let next = min(8, max(0.15, origin * value))
                 model.updateOverlay(overlay.id) { $0.scale = next }
             }
             .onEnded { _ in scaleOrigin = nil }
     }
 
     private func rotateGesture(_ model: EditorModel) -> some Gesture {
-        RotateGesture()
+        RotationGesture()
             .onChanged { value in
                 if rotationOrigin == nil {
                     model.checkpoint()
@@ -174,7 +174,7 @@ struct OverlayItemView: View {
                     rotationOrigin = overlay.rotation
                 }
                 guard let origin = rotationOrigin else { return }
-                model.updateOverlay(overlay.id) { $0.rotation = origin + value.rotation.radians }
+                model.updateOverlay(overlay.id) { $0.rotation = origin + value.radians }
             }
             .onEnded { _ in rotationOrigin = nil }
     }

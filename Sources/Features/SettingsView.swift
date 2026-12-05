@@ -95,7 +95,7 @@ struct OnboardingView: View {
                 content
                     .frame(minHeight: geo.size.height)
             }
-            .scrollBounceBehavior(.basedOnSize)
+            .scrollBounceBasedOnSizeCompat()
         }
         .readableWidth(560)
         .apScreen()

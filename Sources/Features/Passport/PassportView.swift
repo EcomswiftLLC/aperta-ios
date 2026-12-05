@@ -617,11 +617,11 @@ struct PassportView: View {
     }
 
     private var pinchGesture: some Gesture {
-        MagnifyGesture()
+        MagnificationGesture()
             .onChanged { value in
                 let start = pinchStart ?? framing
                 if pinchStart == nil { pinchStart = framing }
-                framing.scale = PssFraming.clamp(start.scale * value.magnification)
+                framing.scale = PssFraming.clamp(start.scale * value)
             }
             .onEnded { _ in
                 pinchStart = nil

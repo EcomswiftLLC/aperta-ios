@@ -127,12 +127,12 @@ struct ClgCellView: View {
             .onEnded { _ in
                 dragStart = nil
             }
-        let pinch = MagnifyGesture()
+        let pinch = MagnificationGesture()
             .onChanged { value in
                 let start: ClgCellTransform = pinchStart ?? transform
                 if pinchStart == nil { pinchStart = transform }
                 var next = start
-                next.scale = start.scale * value.magnification
+                next.scale = start.scale * value
                 transform = next.clamped()
             }
             .onEnded { _ in
