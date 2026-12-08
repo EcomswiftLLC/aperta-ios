@@ -281,6 +281,8 @@ private struct CnvPDFShareButton: View {
     @State private var shareURL: URL?
     @State private var showShare: Bool = false
     @State private var errorText: String?
+    @State private var successes: Int = 0
+    @State private var shareCompleted: Bool = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: AP.Space.s) {
@@ -297,6 +299,8 @@ private struct CnvPDFShareButton: View {
             .accessibilityLabel(Text("Share PDF"))
             .accessibilityHint(Text("Save to Files, send or print the PDF"))
 
+            AdNote(text: AdNote.shareOnly, alignment: .leading)
+
             if let errorText {
                 Label(errorText, systemImage: "exclamationmark.triangle.fill")
                     .font(AP.Font.label)
@@ -308,13 +312,26 @@ private struct CnvPDFShareButton: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .sheet(isPresented: $showShare) {
+        .sheet(isPresented: $showShare, onDismiss: shareClosed) {
             if let shareURL {
-                ShareSheet(urls: [shareURL])
+                ShareSheet(urls: [shareURL], onComplete: shareFinished)
                     .presentationDetents([.medium, .large])
                     .ignoresSafeArea()
             }
         }
+        .reviewPrompt(after: successes, shareSheetOnScreen: showShare)
+    }
+
+    private func shareFinished(_ completed: Bool) {
+        guard completed else { return }
+        ReviewTracker.shared.recordExportSuccess()
+        if showShare { shareCompleted = true } else { successes += 1 }
+    }
+
+    private func shareClosed() {
+        guard shareCompleted else { return }
+        shareCompleted = false
+        successes += 1
     }
 
     @MainActor

@@ -7,6 +7,7 @@ struct ApertaApp: App {
 
     init() {
         APAppearance.configure()
+        ReviewTracker.shared.recordSessionStart()
         // Files written only for the share sheet in an earlier session are no longer needed.
         ExportItem.clearShareFolder()
     }

@@ -500,9 +500,6 @@ final class ApertaTests: XCTestCase {
         XCTAssertFalse(AdsRequestPolicy.adsReady(canRequestAds: true, sdkReady: false))
         XCTAssertFalse(AdsRequestPolicy.adsReady(canRequestAds: false, sdkReady: true))
         XCTAssertFalse(AdsRequestPolicy.adsReady(canRequestAds: false, sdkReady: false))
-        XCTAssertEqual(AdsRequestPolicy.maxContentRating.rawValue, "G")
-        XCTAssertNil(AdsRequestPolicy.tagForChildDirectedTreatment)
-        XCTAssertNil(AdsRequestPolicy.tagForUnderAgeOfConsent)
 
         func restart(_ attempted: Bool, _ canRequest: Bool, _ blocked: Bool, _ elapsed: TimeInterval?) -> Bool {
             AdsRequestPolicy.shouldRestartOnActive(

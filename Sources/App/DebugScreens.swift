@@ -5,6 +5,11 @@ import ImageIO
 
 /// Debug builds can open a given screen directly, with a generated sample photo, so CI can take screenshots
 /// of every screen without tapping through the app: `xcrun simctl launch <device> com.ecomswift.aperta -apScreen home`.
+private struct DebugExportSheet: View {
+    @StateObject private var model = EditorModel(photo: SamplePhoto.make())
+    var body: some View { ExportSheet(model: model) }
+}
+
 enum DebugScreens {
     static var requested: String? {
         guard let value = UserDefaults.standard.string(forKey: "apScreen"), !value.isEmpty else { return nil }
@@ -22,6 +27,7 @@ enum DebugScreens {
         case "home": HomeView()
         case "onboarding": OnboardingView().environmentObject(AppState())
         case "settings": SettingsView()
+        case "export": DebugExportSheet()
         case "editor-adjust": EditorView(photo: SamplePhoto.make(), startTool: .adjust)
         case "editor-filters": EditorView(photo: SamplePhoto.make(), startTool: .filters)
         case "editor-crop": EditorView(photo: SamplePhoto.make(), startTool: .crop)

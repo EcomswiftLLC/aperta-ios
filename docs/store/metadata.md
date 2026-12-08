@@ -40,10 +40,10 @@ MORE TOOLS
 - Photo details: see location and camera details, then save a copy without the location, place names and common identifying details such as serial numbers and owner names
 
 PRIVATE BY DESIGN
-Editing, background removal and every other tool run on your device. Your photos are never uploaded. Very large photos are scaled down when they are opened (up to 4096 pixels on the long side in the batch tools, 3072 in Collage and 6144 in the editor), and the app tells you when that happens.
+Editing, background removal and every other tool run on your device. Your photos are never uploaded. Very large photos are scaled down when they are opened (up to 4096 pixels on the long side in the batch tools, 3072 in Collage and 6144 in the editor). The editor and the batch tools tell you when that happens.
 
 FREE, WITH ADS
-Aperta is free. Ads from Google AdMob pay for it: a banner on the Home screen and, before you save or share a finished photo, one short video that you choose to watch. One watched ad covers your exports for 2 minutes. If no ad is available, your export goes ahead. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
+Aperta is free. Ads from Google AdMob pay for it: a banner on the Home screen, and saving or sharing may ask you to watch a short ad first, when one is available. One watched ad covers your exports for 2 minutes. If no ad is available, your export goes ahead. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
 
 Questions or ideas? Write to support@ecomswiftllc.com.
 ```

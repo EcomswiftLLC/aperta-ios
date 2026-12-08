@@ -124,13 +124,6 @@ final class EditorModel: ObservableObject {
         objectWillChange.send()
     }
 
-    func resetAll() {
-        guard hasEdits else { return }
-        checkpoint()
-        state = EditState()
-        selectedOverlay = nil
-    }
-
     // MARK: Preview rendering (latest request wins)
 
     private func toolChanged(from old: EditorTool?) {

@@ -128,7 +128,8 @@ enum CollageLayouts {
         return result
     }
 
-    // MARK: - Verification
+    #if DEBUG
+    // MARK: - Verification (unit tests)
 
     /// True when the cells stay inside the unit square, do not overlap and cover it completely.
     static func isTiling(_ layout: CollageLayout) -> Bool {
@@ -150,4 +151,5 @@ enum CollageLayouts {
     static var allValid: Bool {
         all.allSatisfy(isTiling) && (2...9).allSatisfy { forCount($0).count >= 3 }
     }
+    #endif
 }

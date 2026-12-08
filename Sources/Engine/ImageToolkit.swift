@@ -358,7 +358,8 @@ enum ImageCodec {
         return result
     }
 
-    /// True when the metadata still names a place: a GPS position or an IPTC place name.
+    #if DEBUG
+    /// True when the metadata still names a place: a GPS position or an IPTC place name. Used by the unit tests.
     static func containsLocation(_ properties: [String: Any]) -> Bool {
         if let gps = properties[kCGImagePropertyGPSDictionary as String] as? [String: Any], !gps.isEmpty { return true }
         if let iptc = properties[kCGImagePropertyIPTCDictionary as String] as? [String: Any] {
@@ -366,6 +367,7 @@ enum ImageCodec {
         }
         return false
     }
+    #endif
 
     static func scaled(_ image: CGImage, to size: CGSize) -> CGImage? {
         let width = max(1, Int(size.width.rounded()))
@@ -441,8 +443,6 @@ struct ExportItem: Identifiable {
     let filename: String
     let format: OutputFormat
 
-    var contentType: UTType { format.utType }
-
     /// Folder for files that are written only so they can be handed to the share sheet.
     static var shareFolder: URL {
         FileManager.default.temporaryDirectory.appendingPathComponent("ApertaShare", isDirectory: true)
@@ -492,9 +492,14 @@ enum LibrarySaver {
 
 struct ShareSheet: UIViewControllerRepresentable {
     let urls: [URL]
+    /// Called with true when the person finished sharing, false when they backed out.
+    var onComplete: (Bool) -> Void = { _ in }
 
     func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: urls, applicationActivities: nil)
+        let controller = UIActivityViewController(activityItems: urls, applicationActivities: nil)
+        let report = onComplete
+        controller.completionWithItemsHandler = { _, completed, _, _ in report(completed) }
+        return controller
     }
 
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}

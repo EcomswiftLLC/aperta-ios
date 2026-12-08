@@ -122,14 +122,6 @@ final class ClgModel: ObservableObject {
         errorMessage = nil
     }
 
-    func reset() {
-        photos = []
-        transforms = []
-        layoutID = ""
-        selectedCell = nil
-        isSwapping = false
-    }
-
     func transform(at index: Int) -> ClgCellTransform {
         index >= 0 && index < transforms.count ? transforms[index] : ClgCellTransform()
     }

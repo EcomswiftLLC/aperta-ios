@@ -1,26 +1,25 @@
 import SwiftUI
-import StoreKit
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.requestReview) private var requestReview
     @ObservedObject private var ads = AdsManager.shared
 
     private let privacyURL = URL(string: "https://ecomswiftllc.github.io/aperta/privacy/")!
     private let supportURL = URL(string: "https://ecomswiftllc.github.io/aperta/support/")!
+    private let reviewURL = URL(string: "https://apps.apple.com/app/id6836010352?action=write-review")!
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: AP.Space.l) {
-                    ToolHeader(title: "Settings", subtitle: "Aperta is free. Your photos never leave your device.")
+                    ToolHeader(title: "Settings", subtitle: "Aperta is free, with ads. Your photos never leave your device.")
                     VStack(spacing: 0) {
                         APHairline()
                         if ads.privacyOptionsRequired {
                             row("Ad privacy choices", symbol: "hand.raised") { ads.presentPrivacyOptions() }
                             APHairline()
                         }
-                        row("Rate Aperta", symbol: "star") { requestReview() }
+                        link("Rate Aperta", symbol: "star", url: reviewURL)
                         APHairline()
                         link("Support", symbol: "questionmark.circle", url: supportURL)
                         APHairline()
@@ -29,6 +28,7 @@ struct SettingsView: View {
                         link("Email us", symbol: "envelope", url: URL(string: "mailto:support@ecomswiftllc.com")!)
                         APHairline()
                     }
+                    AdNote(alignment: .leading)
                     Text("Version \(version)")
                         .font(AP.Font.caption)
                         .foregroundStyle(AP.Palette.mist)
@@ -114,7 +114,7 @@ struct OnboardingView: View {
             Text("Welcome to\nAperta.")
                 .apDisplay(50)
                 .lineSpacing(-2)
-            Text("A complete photo studio that costs nothing and keeps your pictures private.")
+            Text("A complete photo studio, free with ads, that keeps your pictures private.")
                 .font(AP.Font.body)
                 .foregroundStyle(AP.Palette.mist)
                 .padding(.top, AP.Space.m)
@@ -129,7 +129,9 @@ struct OnboardingView: View {
                 APHairline()
             }
             .padding(.top, AP.Space.xl)
-            Spacer()
+            Spacer(minLength: AP.Space.l)
+            AdNote(alignment: .leading)
+                .padding(.bottom, AP.Space.m)
             Button {
                 withAnimation(.easeInOut(duration: 0.3)) { appState.hasOnboarded = true }
             } label: {

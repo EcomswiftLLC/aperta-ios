@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The standard way every tool finishes: save to the photo library or share.
 /// Each export is paid for by one rewarded ad the person chooses to watch (see `RewardedGate`). With no ad ready,
-/// saving and sharing are simply free. Shows a short status line.
+/// saving and sharing are simply free. Says so under the buttons and shows a short status line.
 struct ExportBar: View {
     let items: [ExportItem]
     /// Text for the status line after saving, for example "Saved 3 photos".
@@ -12,6 +12,9 @@ struct ExportBar: View {
     @State private var shareURLs: [URL] = []
     @State private var showShare = false
     @State private var showSettingsButton = false
+    /// Counts finished saves and shares on this screen, for the review prompt.
+    @State private var successes = 0
+    @State private var shareCompleted = false
 
     private enum Status: Equatable {
         case idle, saving
@@ -44,10 +47,11 @@ struct ExportBar: View {
                 .disabled(items.isEmpty)
                 .accessibilityLabel(Text("Share"))
             }
+            AdNote()
             statusLine
         }
-        .sheet(isPresented: $showShare) {
-            ShareSheet(urls: shareURLs)
+        .sheet(isPresented: $showShare, onDismiss: shareClosed) {
+            ShareSheet(urls: shareURLs, onComplete: shareFinished)
                 .presentationDetents([.medium, .large])
                 .ignoresSafeArea()
         }
@@ -56,6 +60,20 @@ struct ExportBar: View {
             if status != .saving { status = .idle }
             showSettingsButton = false
         }
+        .reviewPrompt(after: successes, shareSheetOnScreen: showShare)
+    }
+
+    /// A cancelled share does not count. The prompt waits until the share sheet has closed.
+    private func shareFinished(_ completed: Bool) {
+        guard completed else { return }
+        ReviewTracker.shared.recordExportSuccess()
+        if showShare { shareCompleted = true } else { successes += 1 }
+    }
+
+    private func shareClosed() {
+        guard shareCompleted else { return }
+        shareCompleted = false
+        successes += 1
     }
 
     @ViewBuilder
@@ -87,6 +105,8 @@ struct ExportBar: View {
             APHaptics.success()
             let text = savedMessage ?? (items.count == 1 ? "Saved to your library" : "Saved \(items.count) photos to your library")
             status = .saved(text)
+            ReviewTracker.shared.recordExportSuccess()
+            successes += 1
         } catch LibrarySaver.SaveError.denied {
             status = .failed("Allow Photos access in Settings to save. You can still share.")
             showSettingsButton = true
@@ -111,6 +131,24 @@ struct ExportBar: View {
             shareURLs = urls
             showShare = true
         }
+    }
+}
+
+/// Said next to every button that an ad can come before, whether or not one has loaded (see `RewardedGate`).
+struct AdNote: View {
+    static let saveOrShare = "Saving or sharing may ask you to watch a short ad first, when one is available."
+    static let shareOnly = "Sharing may ask you to watch a short ad first, when one is available."
+
+    var text: String = AdNote.saveOrShare
+    var alignment: TextAlignment = .center
+
+    var body: some View {
+        Text(text)
+            .font(AP.Font.caption)
+            .foregroundStyle(AP.Palette.mist)
+            .multilineTextAlignment(alignment)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: alignment == .center ? .center : .leading)
     }
 }
 
