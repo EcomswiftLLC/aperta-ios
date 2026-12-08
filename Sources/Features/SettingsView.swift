@@ -152,6 +152,7 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(AP.Font.headline).foregroundStyle(AP.Palette.paper)
                 Text(detail).font(AP.Font.callout).foregroundStyle(AP.Palette.mist)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Spacer()
         }
