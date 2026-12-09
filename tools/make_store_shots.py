@@ -12,7 +12,7 @@ SERIF_B = r"C:\Windows\Fonts\georgiab.ttf"
 
 # (screenshot name, headline lines, sub line)
 SLIDES = [
-    ("shot-filters", ["Twenty-five looks.", "One tap."], "Original filters with adjustable strength"),
+    ("shot-filters", ["Twenty-four looks.", "One tap."], "Filters with adjustable strength"),
     ("shot-adjust", ["Dial in light", "and colour."], "Thirteen precise controls plus auto enhance"),
     ("shot-cutout", ["Lift the subject", "off its background."], "Found on your device, nothing is uploaded"),
     ("shot-crop", ["Crop and straighten", "to any shape."], "Ratios for every feed, flip and rotate"),
@@ -21,7 +21,7 @@ SLIDES = [
     ("shot-passport", ["ID and passport", "photos at home."], "Plain background, right size, ready to print"),
     ("shot-resize", ["Resize for any", "social network."], "Exact sizes and presets, many photos at once"),
     ("shot-watermark", ["Sign your", "photos."], "Text or logo on up to twenty photos"),
-    ("shot-metadata", ["See what a photo", "tells others."], "Review location and camera details, then save a clean copy"),
+    ("shot-metadata", ["See what a photo", "tells others."], "See the stored details, then save a clean copy"),
 ]
 
 
