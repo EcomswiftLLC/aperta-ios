@@ -151,7 +151,7 @@ def footer(root):
   <div class="wrap">
     <div>
       <h2>Photo Editor &amp; Collage: Aperta</h2>
-      <p>A free photo editor for iPhone and iPad. Your photos are edited on your device. Submitted to the App Store, waiting for Apple's review.</p>
+      <p>A free photo editor for iPhone and iPad. Your photos are edited on your device. Not on the App Store yet.</p>
     </div>
     <nav aria-label="Footer">
       <h2>Pages</h2>
@@ -196,7 +196,7 @@ FAQ = [
     ("Which file formats can I save?",
      "<p>The editor saves JPG, PNG and HEIC. The Convert tool also makes PDF files from photos.</p>"),
     ("When can I download it?",
-     "<p>Aperta has been submitted to the App Store and is waiting for Apple's review, so there is no download link yet. This page will link to the App Store listing once the app is available.</p>"),
+     "<p>Aperta is not on the App Store yet, so there is no download link. This page will link to the App Store listing once the app is available.</p>"),
     ("Who makes Aperta?",
      "<p>Ecom Swift LLC, a company registered in Wyoming, United States. You can reach us on the <a href=\"support/\">support page</a>.</p>"),
 ]
@@ -267,8 +267,8 @@ def build_index():
       <div>
         <h1 id="h1">A complete photo studio that stays on your phone.</h1>
         <p class="lede">Aperta edits, combines, resizes and compresses your photos on your iPhone or iPad. It is free, there is no account, and every photo is processed on your device.</p>
-        <p class="status">Submitted to the App Store, waiting for review</p>
-        <p class="small hero-note">The app is waiting for Apple's review, so there is no download link yet. Questions are welcome on the <a href="support/">support page</a>.</p>
+        <p class="status">Not on the App Store yet</p>
+        <p class="small hero-note">The app is not on the App Store yet, so there is no download link. Questions are welcome on the <a href="support/">support page</a>.</p>
       </div>
       <div class="lens">
         {lens_svg()}
@@ -414,7 +414,7 @@ def build_support():
           <li>the tool you were using</li>
           <li>a screenshot, if it helps</li>
         </ul>
-        <p>Aperta is waiting for Apple's review, so support right now covers questions about the app before it is available.</p>
+        <p>Aperta is not on the App Store yet, so support right now covers questions about the app before it is available.</p>
         <h2>Common questions</h2>
         <div class="faq">
 {faq_html}
