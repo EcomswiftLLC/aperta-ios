@@ -17,14 +17,18 @@ final class ApertaTests: XCTestCase {
         return image.cgImage!
     }
 
-    func testRewardedPolicyOffersOnlyWithAdAndOutsideGrace() {
-        var policy = RewardedPolicy()
-        let now = Date()
-        XCTAssertFalse(policy.shouldOffer(adReady: false, now: now))
-        XCTAssertTrue(policy.shouldOffer(adReady: true, now: now))
-        policy.didEarnReward(now: now)
-        XCTAssertFalse(policy.shouldOffer(adReady: true, now: now.addingTimeInterval(60)))
-        XCTAssertTrue(policy.shouldOffer(adReady: true, now: now.addingTimeInterval(300)))
+    /// Saving and sharing have no ad step: an encoded result is ready to share at once, the only ad unit in the app is
+    /// the banner, and no rewarded ad code is in the app.
+    func testExportCompletesWithNoAdStep() throws {
+        let encoded = try XCTUnwrap(ImageCodec.encode(makeImage(width: 64, height: 48), format: .jpeg))
+        let item = ExportItem(data: encoded, filename: "unit-test-no-ad-step.jpg", format: .jpeg)
+        let url = try XCTUnwrap(item.temporaryURL())
+        XCTAssertEqual(try Data(contentsOf: url), encoded)
+        ExportItem.clearShareFolder()
+
+        XCTAssertNotNil(Bundle.main.object(forInfoDictionaryKey: AdsConfiguration.bannerKey))
+        XCTAssertNil(Bundle.main.object(forInfoDictionaryKey: "APRewardedAdUnitID"))
+        XCTAssertNil(NSClassFromString("Aperta.RewardedGate"))
     }
 
     func testDefaultEditKeepsSize() {
@@ -479,21 +483,7 @@ final class ApertaTests: XCTestCase {
         XCTAssertEqual(FilterID.allCases.filter { $0 != .original }.count, 24)
     }
 
-    // MARK: - Finding 10 and 16: ad policy
-
-    func testRewardedDecisionWaitsAfterAnEarlyCloseButNeverBlocksForever() {
-        var policy = RewardedPolicy()
-        let now = Date()
-        XCTAssertEqual(policy.decision(adsReady: false, adReady: true, reloadInFlightAfterEarlyClose: true, now: now), .exportNow)
-        XCTAssertEqual(policy.decision(adsReady: true, adReady: true, reloadInFlightAfterEarlyClose: false, now: now), .offerAd)
-        XCTAssertEqual(policy.decision(adsReady: true, adReady: false, reloadInFlightAfterEarlyClose: false, now: now), .exportNow)
-        XCTAssertEqual(policy.decision(adsReady: true, adReady: false, reloadInFlightAfterEarlyClose: true, now: now), .waitForAd)
-        XCTAssertEqual(RewardedPolicy.maxWait, 6)
-        policy.didEarnReward(now: now)
-        XCTAssertEqual(policy.decision(adsReady: true, adReady: false, reloadInFlightAfterEarlyClose: true, now: now.addingTimeInterval(30)), .exportNow)
-        XCTAssertEqual(policy.decision(adsReady: true, adReady: true, reloadInFlightAfterEarlyClose: false, now: now.addingTimeInterval(30)), .exportNow)
-        XCTAssertEqual(policy.decision(adsReady: true, adReady: true, reloadInFlightAfterEarlyClose: false, now: now.addingTimeInterval(300)), .offerAd)
-    }
+    // MARK: - Finding 10 and 16: ad request policy
 
     func testAdsRequestPolicy() {
         XCTAssertTrue(AdsRequestPolicy.adsReady(canRequestAds: true, sdkReady: true))

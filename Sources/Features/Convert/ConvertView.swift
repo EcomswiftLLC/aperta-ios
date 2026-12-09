@@ -287,7 +287,7 @@ private struct CnvPDFShareButton: View {
     var body: some View {
         VStack(alignment: .leading, spacing: AP.Space.s) {
             Button {
-                RewardedGate.shared.requestExport { share() }
+                share()
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "square.and.arrow.up")
@@ -298,8 +298,6 @@ private struct CnvPDFShareButton: View {
             .disabled(data == nil)
             .accessibilityLabel(Text("Share PDF"))
             .accessibilityHint(Text("Save to Files, send or print the PDF"))
-
-            AdNote(text: AdNote.shareOnly, alignment: .leading)
 
             if let errorText {
                 Label(errorText, systemImage: "exclamationmark.triangle.fill")

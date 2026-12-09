@@ -180,9 +180,9 @@ final class BannerAdSlot: NSObject, ObservableObject, BannerViewDelegate {
 // MARK: - SwiftUI views
 
 /// End-of-content banner with built-in spacing: 24 pt above, 16 pt below and a small "Advertisement" label,
-/// all only while an ad is showing. Collapses to nothing otherwise. Use this on every browse screen.
+/// all only while an ad is showing. Collapses to nothing otherwise. Aperta shows it at the end of the Home screen.
 @MainActor
-struct CKInlineBanner: View {
+struct InlineBanner: View {
     @StateObject private var ownSlot = BannerAdSlot()
     private let externalSlot: BannerAdSlot?
 

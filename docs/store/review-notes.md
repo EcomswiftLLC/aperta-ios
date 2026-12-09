@@ -1,5 +1,7 @@
 Aperta is a photo editor and set of photo tools. All photo processing is on the device. No account, no sign-in, no in-app purchases, no remote switches.
 
+Saving, sharing and exporting are never gated: Save to Photos, Share and Share PDF run as soon as they are tapped, with no ad, dialog, wait or purchase before them. The only ad in the app is one banner at the bottom of the Home screen. No other screen shows an ad.
+
 FIRST LAUNCH
 Welcome screen, tap "Get started". Then ads start: Google's consent form (only in regions that require it), then Apple's tracking prompt (only if ads are allowed), then the ads SDK.
 
@@ -27,12 +29,11 @@ ONLY WITH CERTAIN CONTENT OR DEVICES
 - In landscape on iPhone the editor panel sits beside the photo.
 
 ADS
-A banner at the bottom of Home, labelled "Advertisement", shown only when an ad has loaded.
-Rewarded ad: tapping Save to Photos, Share or Share PDF shows "Watch a short ad to export" with "Not now" and "Watch ad", only when an ad has loaded. Watching to the end runs the save or share; one watched ad covers further exports for 2 minutes. Closing it early saves nothing; the next tap waits up to 6 seconds for a new ad. If no ad is available, the save or share simply runs, with no dialog. A line under each of these buttons says so, as do the welcome screen and Settings.
+One banner at the bottom of Home (scroll to the end of the tool list), labelled "Advertisement", shown only when an ad has loaded. It is the only ad in the app; the editor, the tools, Settings and every save or share screen show no ads.
 Settings shows "Ad privacy choices" only where Google requires it.
 
 RATING PROMPT
-Apple's system prompt only, requested after a successful save or share once there are 3 of them and the app has been installed 2 days or opened 3 times; not within 60 seconds of a rewarded ad; at most once per version and every 120 days. Apple decides whether it appears. "Rate Aperta" in Settings opens the App Store review page.
+Apple's system prompt only, requested after a successful save or share once there are 3 of them and the app has been installed 2 days or opened 3 times; never while the share sheet is open; at most once per version and every 120 days. Apple decides whether it appears. "Rate Aperta" in Settings opens the App Store review page.
 
 PERMISSIONS
 Photos are picked with Apple's picker. Saving asks for add-only access.

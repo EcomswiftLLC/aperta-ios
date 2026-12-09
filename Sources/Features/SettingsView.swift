@@ -28,7 +28,6 @@ struct SettingsView: View {
                         link("Email us", symbol: "envelope", url: URL(string: "mailto:support@ecomswiftllc.com")!)
                         APHairline()
                     }
-                    AdNote(alignment: .leading)
                     Text("Version \(version)")
                         .font(AP.Font.caption)
                         .foregroundStyle(AP.Palette.mist)
@@ -130,8 +129,6 @@ struct OnboardingView: View {
             }
             .padding(.top, AP.Space.xl)
             Spacer(minLength: AP.Space.l)
-            AdNote(alignment: .leading)
-                .padding(.bottom, AP.Space.m)
             Button {
                 withAnimation(.easeInOut(duration: 0.3)) { appState.hasOnboarded = true }
             } label: {

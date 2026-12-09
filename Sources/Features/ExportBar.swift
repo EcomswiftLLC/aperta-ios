@@ -1,8 +1,7 @@
 import SwiftUI
 
 /// The standard way every tool finishes: save to the photo library or share.
-/// Each export is paid for by one rewarded ad the person chooses to watch (see `RewardedGate`). With no ad ready,
-/// saving and sharing are simply free. Says so under the buttons and shows a short status line.
+/// Saving and sharing run straight away, with nothing in between. Shows a short status line under the buttons.
 struct ExportBar: View {
     let items: [ExportItem]
     /// Text for the status line after saving, for example "Saved 3 photos".
@@ -26,7 +25,7 @@ struct ExportBar: View {
         VStack(spacing: AP.Space.s) {
             HStack(spacing: AP.Space.s) {
                 Button {
-                    RewardedGate.shared.requestExport { Task { await save() } }
+                    Task { await save() }
                 } label: {
                     HStack(spacing: 8) {
                         if status == .saving { ProgressView().tint(AP.Palette.onBrass) }
@@ -38,7 +37,7 @@ struct ExportBar: View {
                 .disabled(items.isEmpty || status == .saving)
 
                 Button {
-                    RewardedGate.shared.requestExport { share() }
+                    share()
                 } label: {
                     Image(systemName: "square.and.arrow.up")
                         .frame(width: 20)
@@ -47,7 +46,6 @@ struct ExportBar: View {
                 .disabled(items.isEmpty)
                 .accessibilityLabel(Text("Share"))
             }
-            AdNote()
             statusLine
         }
         .sheet(isPresented: $showShare, onDismiss: shareClosed) {
@@ -131,24 +129,6 @@ struct ExportBar: View {
             shareURLs = urls
             showShare = true
         }
-    }
-}
-
-/// Said next to every button that an ad can come before, whether or not one has loaded (see `RewardedGate`).
-struct AdNote: View {
-    static let saveOrShare = "Saving or sharing may ask you to watch a short ad first, when one is available."
-    static let shareOnly = "Sharing may ask you to watch a short ad first, when one is available."
-
-    var text: String = AdNote.saveOrShare
-    var alignment: TextAlignment = .center
-
-    var body: some View {
-        Text(text)
-            .font(AP.Font.caption)
-            .foregroundStyle(AP.Palette.mist)
-            .multilineTextAlignment(alignment)
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: alignment == .center ? .center : .leading)
     }
 }
 

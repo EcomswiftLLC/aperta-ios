@@ -32,7 +32,7 @@ LEGAL = ROOT / "docs" / "legal"
 
 BASE = "https://ecomswiftllc.github.io/aperta/"
 SUPPORT_EMAIL = os.environ.get("APERTA_SUPPORT_EMAIL", "").strip()
-UPDATED = "2026-11-18"
+UPDATED = "2026-12-09"
 SITE_NAME = "Photo Editor & Collage: Aperta"
 
 if not SUPPORT_EMAIL:
@@ -180,13 +180,13 @@ EMAIL_TEXT = f'<span class="email">{html.escape(SUPPORT_EMAIL)}</span>'
 
 FAQ = [
     ("Is Aperta really free?",
-     "<p>Yes. There is no subscription, no in-app purchase and no paid version. Ads from Google AdMob pay for the app: a banner on the Home screen, and one rewarded video that you choose to watch before you save or share a finished photo.</p>"),
+     "<p>Yes. There is no subscription, no in-app purchase and no paid version. A Google AdMob banner at the bottom of the Home screen pays for the app. It is the only ad.</p>"),
     ("Are my photos uploaded anywhere?",
      "<p>No. Editing, background removal, collage, compress, resize, convert, watermark, ID photos and photo details all run on your device. We never receive your photos.</p>"),
     ("Do I need an account?",
      "<p>No. There is no sign-in and no sign-up.</p>"),
-    ("Why am I asked to watch an ad?",
-     "<p>Before you save or share a photo, the app offers one short video that you choose to watch. One watched ad covers your exports for 2 minutes, so you can save several photos in a row. If you choose Not now, nothing is exported and you can try again any time. If no ad is available, for example when you are offline, the export goes ahead anyway.</p>"),
+    ("Do I see an ad when I save or share?",
+     "<p>No. Saving to Photos, sharing and exporting a PDF happen as soon as you tap the button. The only ad in the app is a banner at the bottom of the Home screen.</p>"),
     ("Does it need photo library access?",
      "<p>Not to edit. You pick photos with the iOS photo picker, and Aperta sees only the ones you choose. To save a result, the app asks for add-only permission, which lets it add pictures and does not let it read your library.</p>"),
     ("What happens if I do not allow tracking?",
@@ -327,20 +327,20 @@ def build_index():
     <div class="wrap">
       <h2 id="h-free">Free, and paid for by ads</h2>
       <div class="section-body">
-        <p>Aperta has no subscription and no in-app purchase. Ads from Google AdMob pay for it, and they appear in two places.</p>
+        <p>Aperta has no subscription and no in-app purchase. Banner ads from Google AdMob pay for it.</p>
         <div class="split">
           <div>
             <h3>Where you will see ads</h3>
             <ul>
-              <li>A banner on the Home screen.</li>
-              <li>One short rewarded video before you save or share a finished photo. You choose whether to watch it, and one watched ad covers your exports for 2 minutes.</li>
+              <li>One banner at the bottom of the Home screen.</li>
+              <li>Nowhere else: the editor and the tools show no ads.</li>
             </ul>
           </div>
           <div>
-            <h3>When no ad is available</h3>
+            <h3>Saving and sharing</h3>
             <ul>
-              <li>The export goes ahead for free.</li>
-              <li>This happens, for example, when you are offline.</li>
+              <li>Save to Photos, Share and Share PDF run as soon as you tap them.</li>
+              <li>No ad comes before or after them.</li>
             </ul>
           </div>
         </div>
@@ -373,8 +373,8 @@ def build_support():
         ("How do I remove the location from a photo?",
          "<p>Open the Photo details tool and choose the photo. It shows where and how the photo was taken. Turn on Remove location (and, if you like, the option to remove camera and device details), then save a copy. Your original photo is not changed, and the copy is the one to share.</p>"
          "<p>Do this before you send a photo to people you do not know. Anyone who has the original file can see where it was taken.</p>"),
-        ("Why am I asked to watch an ad?",
-         "<p>Aperta is free, and ads pay for it. Before you save or share a finished photo, the app offers one short video that you choose to watch. One watched ad covers your exports for 2 minutes. If you choose Not now, nothing is exported and you can try again any time. If no ad is available, for example when you are offline or your ad privacy choice does not allow ads, the export goes ahead without one. Editing never needs an ad.</p>"),
+        ("Where are the ads?",
+         "<p>Aperta is free, and banner ads pay for it. The only ad is a banner at the bottom of the Home screen. Editing, saving, sharing and exporting never show an ad.</p>"),
         ("How do I save a photo to the Files app?",
          "<p>When your photo is ready, tap the share button next to Save to Photos. In the share sheet, choose Save to Files, pick a folder and tap Save. Save to Photos adds the picture to your photo library instead.</p>"),
         ("Which ID and passport photo sizes does Aperta make?",

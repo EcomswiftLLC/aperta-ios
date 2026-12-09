@@ -69,7 +69,7 @@ struct HomeView: View {
                     hero
                     actions
                     toolsList
-                    CKInlineBanner()
+                    InlineBanner()
                 }
                 .padding(.horizontal, AP.Space.m)
                 .padding(.bottom, AP.Space.xl)

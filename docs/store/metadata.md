@@ -9,7 +9,7 @@ Naming rule (owner, always): search keywords first, brand last, one colon. Appli
 | Home screen name | Aperta | short on purpose, long names truncate |
 | Keywords | picture,image,filters,crop,background remover,passport,convert,pdf,exif,watermark,heic,blur,visa | 100 (is 96) |
 | Category | Photo & Video | |
-| Price | Free, ads (AdMob banner + opt-in rewarded ad before export) | |
+| Ads | AdMob banner ads only (bottom of Home) | |
 
 Keyword field rules: no word repeated from the name or subtitle, no spaces after commas, no brand names of other apps.
 
@@ -43,7 +43,7 @@ PRIVATE BY DESIGN
 Editing, background removal and every other tool run on your device. Your photos are never uploaded. Very large photos are scaled down when they are opened (up to 4096 pixels on the long side in the batch tools, 3072 in Collage and 6144 in the editor). The editor and the batch tools tell you when that happens.
 
 FREE, WITH ADS
-Aperta is free. Ads from Google AdMob pay for it: a banner on the Home screen, and saving or sharing may ask you to watch a short ad first, when one is available. One watched ad covers your exports for 2 minutes. If no ad is available, your export goes ahead. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
+Aperta is free. A Google AdMob banner at the bottom of the Home screen pays for it, and it is the only ad in the app. Saving, sharing and exporting never involve an ad. If you allow tracking when iOS asks, the ads may use your advertising identifier. The app works the same either way.
 
 Questions or ideas? Write to support@ecomswiftllc.com.
 ```
