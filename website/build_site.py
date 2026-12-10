@@ -391,7 +391,7 @@ def build_support():
         ("I deleted the app and my edits are gone",
          "<p>Aperta keeps no library of your photos, so anything you did not save or export is gone with the app, and we cannot recover it. Your original photos stay in your photo library. A full backup of your device may still contain the app's data if you made one before deleting it.</p>"),
         ("I saw an ad that seems wrong",
-         "<p>Write to us at the address above. Tell us roughly when and where in the app you saw it and what it showed. A screenshot helps. We block ad categories and advertisers through Google AdMob where we can.</p>"),
+         "<p>In the app, open Settings and tap Report an ad. It starts an email to us with the subject filled in, and if your device cannot send email it shows our address with a Copy address button. You can also write to us at the address above. Tell us roughly when and where in the app you saw it and what it showed. A screenshot helps. We block ad categories and advertisers through Google AdMob where we can.</p>"),
         ("I want to change my ad or tracking choice",
          "<p>Open Settings in the app and look for the Ad privacy choices row, which appears where the law requires it. You can also change tracking in iOS Settings under Privacy and Security, then Tracking, and reset your advertising identifier there.</p>"),
         ("I have an idea for a tool or a filter",

@@ -31,6 +31,7 @@ ONLY WITH CERTAIN CONTENT OR DEVICES
 ADS
 One banner at the bottom of Home (scroll to the end of the tool list), labelled "Advertisement", shown only when an ad has loaded. It is the only ad in the app; the editor, the tools, Settings and every save or share screen show no ads.
 Settings shows "Ad privacy choices" only where Google requires it.
+"Report an ad" in Settings (gear, top right of Home) opens an email to support@ecomswiftllc.com to report an inappropriate or age-inappropriate ad; if this device cannot send email, it shows that address with a "Copy address" button.
 
 RATING PROMPT
 Apple's system prompt only, requested after a successful save or share once there are 3 of them and the app has been installed 2 days or opened 3 times; never while the share sheet is open; at most once per version and every 120 days. Apple decides whether it appears. "Rate Aperta" in Settings opens the App Store review page.
